@@ -52,7 +52,12 @@ export const crawlWebsite = async (url: string): Promise<string> => {
 
   const html = await page.content();
 
+  const cleanHTML = html
+  .replace(/api[_-]?key/gi, "REMOVED")
+  .replace(/token/gi, "REMOVED")
+  .replace(/authorization/gi, "REMOVED");
+
   await browser.close();
 
-  return html;
+  return cleanHTML;
 };
